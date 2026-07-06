@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOR — Le bras droit que vous n'avez pas eu le temps de recruter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --white:#fbeef0;
+      --sand:#f3d9de;
+      --sand-deep:#e8c2ca;
+      --ink:#3f1f2a;
+      --ink-soft:#7a4854;
+      --black:#1a0d11;
+      --accent:#c8527a;
+      --accent-hover:#ac4266;
+      --rule:rgba(63,31,42,.18);
+      --rule-strong:rgba(63,31,42,.55);
+      --feat-bg:linear-gradient(180deg,#dec5b6 0%,#f9d3b8 17%,#fcd9b7 33%,#fcd2a8 50%,#fbb892 67%,#fc968d 83%,#d27c93 100%);
+      --feat-text:#3f1f2a;
+      --feat-rule:rgba(63,31,42,.22);
+      --feat-rule-strong:rgba(63,31,42,.5);
+      --feat-hover:rgba(63,31,42,.06);
+      --maxw:1440px;
+      --gutter:clamp(20px,4vw,56px);
+      --t-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+      --t-sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+      --t-display:"Archivo Black","Archivo","Helvetica Neue",Arial,sans-serif;
+      --tr-mono:.04em;
+      --tr-label:.16em;
+      --tr-display:-.02em;
+    }
+
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+    body{
+      background:var(--white);
+      color:var(--ink);
+      font-family:var(--t-mono);
+      font-size:15px;
+      line-height:1.5;
+      letter-spacing:var(--tr-mono);
+      font-weight:400;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+      overflow-x:hidden;
+    }
+    img,svg,video{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;cursor:pointer}
+
+    body::before{
+      content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+      opacity:.16;mix-blend-mode:multiply;
+    }
+
+    h1,h2,h3,h4{
+      font-family:var(--t-display);font-weight:900;text-transform:uppercase;
+      letter-spacing:var(--tr-display);line-height:.92;margin:0;font-feature-settings:"ss01" on;
+    }
+    p{margin:0}
+    strong{font-weight:700}
+
+    .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter)}
+    .section{padding-block:clamp(72px,9vw,140px);position:relative}
+    .section--ink{background:var(--feat-bg);color:var(--feat-text)}
+    .section--sand{background:var(--sand)}
+    .divider{border:0;border-top:1px solid var(--rule);margin:0}
+
+    .eyebrow{
+      font-family:var(--t-mono);font-size:11px;text-transform:uppercase;
+      letter-spacing:var(--tr-label);font-weight:500;color:var(--ink);opacity:.7;
+      display:inline-flex;align-items:center;gap:10px;
+    }
+    .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink);display:inline-block;flex:none}
+    .eyebrow.on-dark{color:var(--white);opacity:.85}
+    .section--ink .eyebrow{color:var(--feat-text);opacity:.7}
+    .eyebrow.on-dark::before{background:var(--white)}
+    .section--ink .eyebrow::before{background:var(--feat-text)}
+
+    .btn{
+      --pad-y:14px;--pad-x:28px;display:inline-flex;align-items:center;gap:12px;
+      padding:var(--pad-y) var(--pad-x);font-family:var(--t-mono);font-size:12px;
+      text-transform:uppercase;letter-spacing:var(--tr-label);font-weight:500;
+      border-radius:999px;border:1px solid currentColor;background:transparent;color:var(--ink);
+      transition:background .2s ease,color .2s ease,transform .2s ease;white-space:nowrap;line-height:1;
+    }
+    .btn .arrow{width:14px;height:14px;transition:transform .25s ease}
+    .btn:hover .arrow{transform:translateX(4px)}
+    .btn--solid{background:var(--ink);color:var(--white);border-color:var(--ink)}
+    .btn--solid:hover{background:var(--black);border-color:var(--black)}
+    .btn--ghost{background:transparent;color:var(--white);border-color:var(--white)}
+    .btn--ghost:hover{background:var(--white);color:var(--ink)}
+    .btn--accent{background:transparent;color:#c8527a;border-color:#c8527a;animation:pulseCta 2.8s ease-out infinite}
+    .btn--accent:hover{background:#c8527a;color:#fff;border-color:#c8527a;animation:none}
+    @keyframes pulseCta{0%{box-shadow:0 0 0 0 rgba(200,82,122,.45)}70%{box-shadow:0 0 0 10px rgba(200,82,122,0)}100%{box-shadow:0 0 0 0 rgba(200,82,122,0)}}
+    @media (prefers-reduced-motion:reduce){.btn--accent{animation:none}}
+    .btn--ghost-ink{background:transparent;color:var(--ink);border-color:var(--ink)}
+    .btn--ghost-ink:hover{background:var(--ink);color:var(--white)}
+    .section--ink .btn--ghost,.cta-strip .btn--ghost{color:var(--feat-text);border-color:var(--feat-text)}
+    .section--ink .btn--ghost:hover,.cta-strip .btn--ghost:hover{background:var(--feat-text);color:var(--white)}
+
+    .site-header{
+      position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;
+      justify-content:space-between;gap:24px;padding:14px var(--gutter);background:transparent;
+      color:var(--white);transition:background .35s ease,color .35s ease,border-color .35s ease;
+      border-bottom:1px solid transparent;
+    }
+    .site-header.is-solid{background:var(--white);color:var(--ink);border-bottom-color:var(--rule)}
+    .site-header.is-solid .nav a{color:var(--ink)}
+    .site-header.is-solid .logo-word{color:var(--ink)}
+    .brand{display:inline-flex;align-items:center;gap:12px}
+    .logo-word{
+      font-family:var(--t-sans);font-weight:800;font-size:15px;letter-spacing:.18em;
+      text-transform:uppercase;color:var(--white);display:inline-flex;align-items:baseline;flex-direction:column;line-height:1.3;
+    }
+    .logo-word small{font-family:var(--t-mono);font-weight:400;font-size:9px;letter-spacing:.12em;opacity:.7}
+    .nav{display:flex;align-items:center;gap:28px}
+    .nav a{
+      font-family:var(--t-mono);font-size:12px;text-transform:uppercase;
+      letter-spacing:var(--tr-label);color:var(--white);padding:6px 2px;position:relative;
+    }
+    .site-header.is-solid .btn--ghost{border-color:var(--ink);color:var(--ink)}
+    .site-header.is-solid .btn--ghost:hover{background:var(--ink);color:var(--white)}
+    .site-header .btn{--pad-x:36px}
+    @media (max-width:760px){.nav{gap:14px}.nav .nav-link{display:none}}
+
+    .hero{
+      position:relative;min-height:100vh;color:var(--white);background:var(--ink);
+      overflow:hidden;isolation:isolate;display:flex;
+    }
+    .hero .hero-media{position:absolute;inset:0;width:100%;height:100%;z-index:0;image-rendering:pixelated;display:block;object-fit:cover}
+    .hero .hero-grain{
+      position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .hero .hero-overlay{
+      position:absolute;inset:0;z-index:1;pointer-events:none;
+      background:
+        linear-gradient(90deg,rgba(24,12,20,.62) 0%,rgba(24,12,20,.28) 45%,rgba(24,12,20,.08) 100%),
+        linear-gradient(180deg,rgba(24,12,20,.12) 0%,rgba(24,12,20,0) 25%,rgba(24,12,20,.55) 100%);
+    }
+    .hero .hero-content{
+      position:relative;z-index:2;width:100%;max-width:var(--maxw);margin:0 auto;
+      display:flex;flex-direction:column;justify-content:space-between;
+      padding:150px var(--gutter) 56px;
+    }
+    .hero h1{font-family:var(--t-sans);font-weight:600;font-size:clamp(26px,4.4vw,72px);line-height:.98;letter-spacing:-.02em;max-width:none}
+    .hero .hero-sub{
+      margin-top:28px;font-family:var(--t-mono);font-size:clamp(14px,1.2vw,17px);
+      line-height:1.6;letter-spacing:var(--tr-mono);max-width:48ch;opacity:.9;
+    }
+    .hero .hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:64px}
+    .hero .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+    .hero .hero-meta{
+      font-family:var(--t-mono);font-size:11px;letter-spacing:var(--tr-label);
+      text-transform:uppercase;opacity:.7;text-align:right;max-width:26ch;
+    }
+
+    .section-head{
+      display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(24px,4vw,64px);
+      padding-bottom:clamp(40px,5vw,72px);align-items:end;
+    }
+    .section-head h2{font-family:var(--t-sans);font-weight:600;font-size:clamp(24px,3.4vw,48px);line-height:1;letter-spacing:-.02em;text-wrap:balance;margin-top:14px}
+    .section-head .section-head-meta{font-family:var(--t-mono);font-size:14px;line-height:1.6;letter-spacing:var(--tr-mono);max-width:52ch}
+    @media (max-width:820px){.section-head{grid-template-columns:1fr}}
+
+    .grid-cells{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+    .cell{
+      padding:28px 30px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
+      display:flex;flex-direction:column;gap:14px;background:var(--white);transition:background .25s ease;min-height:210px;
+    }
+    .cell:hover{background:var(--sand)}
+    .cell-no{font-family:var(--t-mono);font-size:11px;letter-spacing:var(--tr-label);text-transform:uppercase;opacity:.6}
+    .cell h3{font-family:var(--t-sans);font-weight:600;font-size:clamp(18px,1.8vw,25px);line-height:1.05}
+    .cell ul{list-style:none;padding:0;margin:auto 0 0;display:grid;gap:9px}
+    .cell li{font-family:var(--t-mono);font-size:13px;line-height:1.5;padding-left:18px;position:relative}
+    .cell li::before{content:"↳";position:absolute;left:0;opacity:.5}
+    @media (max-width:820px){.grid-cells{grid-template-columns:1fr}}
+
+    .section--ink .grid-cells{border-color:var(--feat-rule)}
+    .section--ink .cell{background:transparent;border-color:var(--feat-rule);min-height:180px;padding:26px 26px;gap:12px}
+    .section--ink .cell:hover{background:var(--feat-hover)}
+    .section--ink .cell p{font-size:13px}
+    .cell .cell-tag{
+      display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid var(--rule-strong);
+      border-radius:999px;font-family:var(--t-mono);font-weight:700;font-size:11px;letter-spacing:var(--tr-label);
+      text-transform:uppercase;align-self:flex-start;
+    }
+    .section--ink .cell .cell-tag{border-color:var(--feat-rule-strong)}
+    .cell p{font-family:var(--t-mono);font-size:14px;line-height:1.6;margin-top:auto}
+
+    .twocol{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,5vw,80px);align-items:start}
+    @media (max-width:820px){.twocol{grid-template-columns:1fr}}
+    .approach-lead h2{font-family:var(--t-sans);font-weight:600;font-size:clamp(24px,3.2vw,44px);line-height:1;letter-spacing:-.02em;margin-top:14px}
+    .approach-lead .kicker{
+      font-family:var(--t-mono);font-size:13px;text-transform:uppercase;letter-spacing:var(--tr-label);
+      color:var(--ink-soft);margin-top:22px;display:block;
+    }
+    .approach-lead p{font-family:var(--t-mono);font-size:15px;line-height:1.7;margin-top:16px;max-width:46ch}
+    .pillars{display:grid;grid-template-columns:1fr;border-top:1px solid var(--rule)}
+    .pillar{
+      display:grid;grid-template-columns:64px 1fr;gap:24px;align-items:start;
+      padding:32px 0;border-bottom:1px solid var(--rule);
+    }
+    .pillar .pillar-no{font-family:var(--t-display);font-size:clamp(30px,3.4vw,48px);letter-spacing:-.04em;line-height:.9}
+    .pillar h3{font-family:var(--t-sans);font-weight:600;font-size:clamp(18px,1.7vw,26px);line-height:1.05;margin-bottom:10px}
+    .pillar p{font-family:var(--t-mono);font-size:14px;line-height:1.6;max-width:52ch}
+
+    .steps{display:grid;grid-template-columns:1fr;border-top:1px solid var(--rule)}
+    .step{
+      display:grid;grid-template-columns:110px 1fr 1.4fr;gap:32px;align-items:start;
+      padding:38px 0;border-bottom:1px solid var(--rule);
+    }
+    .step-no{font-family:var(--t-display);font-size:clamp(36px,4vw,60px);letter-spacing:-.04em;line-height:.9}
+    .step-title{font-family:var(--t-display);font-size:clamp(18px,1.7vw,26px);text-transform:uppercase;letter-spacing:-.01em;line-height:1.05}
+    .step-body{font-family:var(--t-mono);font-size:14px;line-height:1.6;letter-spacing:var(--tr-mono);max-width:56ch}
+    @media (max-width:780px){.step{grid-template-columns:70px 1fr}.step-body{grid-column:1 / -1}}
+
+    .cta-strip{background:transparent;color:var(--feat-text);padding:clamp(72px,9vw,140px) var(--gutter);border-top:1px solid var(--feat-rule)}
+    .cta-strip .cta-inner{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(28px,4vw,64px);align-items:end}
+    .cta-strip h2{font-size:clamp(22px,3vw,40px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+    .cta-strip .cta-ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+    @media (max-width:820px){.cta-strip .cta-inner{grid-template-columns:1fr}.cta-strip .cta-ctas{justify-content:flex-start}}
+
+    .closing{background:var(--feat-bg)}
+    .site-footer{background:transparent;color:var(--feat-text);padding:80px var(--gutter) 32px}
+    .footer-tag{font-family:var(--t-display);font-size:clamp(18px,3vw,40px);text-transform:uppercase;line-height:1.05;letter-spacing:-.02em;max-width:none;white-space:nowrap}
+    .footer-meta{
+      max-width:var(--maxw);margin:56px auto 0;display:flex;justify-content:space-between;
+      align-items:center;flex-wrap:wrap;gap:12px;font-family:var(--t-mono);font-size:11px;
+      letter-spacing:var(--tr-label);text-transform:uppercase;opacity:.7;
+      padding-top:28px;border-top:1px solid var(--feat-rule);
+    }
+    .footer-inner{max-width:var(--maxw);margin:0 auto}
+
+    .fade-section{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+    .fade-section.visible{opacity:1;transform:translateY(0)}
+    @media (prefers-reduced-motion:reduce){.fade-section{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <a href="#" class="brand">
+    <span class="logo-word">TOR<small>The Operation Runner</small></span>
+  </a>
+  <nav class="nav">
+    <a href="#offre" class="nav-link">Offre</a>
+    <a href="#references" class="nav-link">Références</a>
+    <a href="https://calendly.com/paulfourcard/30min" class="btn btn--ghost">Prendre rendez-vous</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <img class="hero-media" alt="" src="data:image/jpeg;base64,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">
+  <div class="hero-grain"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div>
+      <span class="eyebrow on-dark">Renfort opérationnel</span>
+      <h1 style="margin-top:28px">Le <span style="color:var(--ink)">bras droit</span> que vous n'avez<br>pas besoin de recruter</h1>
+      <p class="hero-sub">Rapidement opérationnel, durablement structuré. Restez concentré sur vos priorités.</p>
+    </div>
+    <div class="hero-bottom">
+      <div class="hero-ctas">
+        <a href="https://calendly.com/paulfourcard/30min" class="btn btn--accent">Prendre rendez-vous <span class="arrow">→</span></a>
+        <a href="#offre" class="btn btn--ghost" style="opacity:.75">Voir l'offre</a>
+      </div>
+      <p class="hero-meta">Finance · RH · Sales · Ops — un seul interlocuteur.</p>
+    </div>
+  </div>
+</section>
+
+<section id="offre" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">01 · Offre</span>
+      <h2>Domaines d'intervention</h2>
+    </div>
+    <div class="grid-cells">
+      <div class="cell">
+
+        <h3>Opérations &amp; Process</h3>
+        <ul>
+          <li>Mise en place de la stack outils, logiciels et automatisation</li>
+          <li>Lancement de projets</li>
+          <li>Synchronisation des équipes</li>
+        </ul>
+      </div>
+      <div class="cell">
+
+        <h3>Sales &amp; GTM</h3>
+        <ul>
+          <li>Mise en place du CRM et optimisation</li>
+          <li>Structuration du process d'acquisition</li>
+          <li>Automatisation des tâches récurrentes : mailing, relances, propositions commerciales</li>
+        </ul>
+      </div>
+      <div class="cell">
+
+        <h3>RH &amp; Admin</h3>
+        <ul>
+          <li>Recrutement et formation (cadrage, sourcing, process)</li>
+          <li>Création des routines de management</li>
+          <li>Mise en place de la stack outil (SIRH, avantages, facturation)</li>
+        </ul>
+      </div>
+      <div class="cell">
+
+        <h3>Financement &amp; Pilotage</h3>
+        <ul>
+          <li>Définition et suivi de KPIs</li>
+          <li>Reporting investisseur et board meetings</li>
+          <li>Forecast, business plan et modélisation financière</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="references" class="section section--ink">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">02 · Références</span>
+      <h2>Nos références</h2>
+    </div>
+    <div class="grid-cells">
+      <div class="cell">
+        <span class="cell-tag">Marque e-commerce</span>
+        <p>Mise en place d'un réseau de distributeurs : sourcing, enrichissement de la base de données, prise de contact et suivi commercial.</p>
+      </div>
+      <div class="cell">
+        <span class="cell-tag">Service B2B</span>
+        <p>Développement d'un outil métier sur mesure, automatisation des devis et de la facturation, déploiement d'un CRM et structuration du process d'acquisition.</p>
+      </div>
+      <div class="cell">
+        <span class="cell-tag">Industrie créative</span>
+        <p>Définition de la stratégie GTM et mise en place opérationnelle via les outils et les supports nécessaires.</p>
+      </div>
+      <div class="cell">
+        <span class="cell-tag">Fonds d'investissement</span>
+        <p>Création d'un outil métier tout-en-un couvrant le sourcing, le closing des investissements, la gestion des participations, ainsi que la documentation de levée de fonds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand">
+  <div class="wrap">
+    <div class="twocol">
+      <div class="approach-lead">
+        <span class="eyebrow">03 · Exécution</span>
+        <h2>Notre approche</h2>
+        <span class="kicker">Une équipe qui rentre dans le vif du sujet.</span>
+        <p>Des profils expérimentés pour combler le manque de temps qui empêche de traiter correctement les sujets non prioritaires.</p>
+        <p>On identifie les manques, on cadre ensemble, on délivre.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-no">01</div>
+          <div>
+            <h3>Scope et livrables définis ensemble</h3>
+            <p>On identifie le besoin, on le découpe en livrables concrets, et on itère jusqu'au résultat.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-no">02</div>
+          <div>
+            <h3>Exécution immédiate</h3>
+            <p>On délivre vite sur ce qui bloque et on vous fait gagner du temps pour apporter de la valeur là où c'est nécessaire.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-no">03</div>
+          <div>
+            <h3>Pérennisation de la valeur</h3>
+            <p>On s'assure que ça tienne dans le temps en formant vos équipes ou en recrutant.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="twocol">
+      <div class="approach-lead">
+        <span class="eyebrow">04 · Avantages</span>
+        <h2>Pourquoi ce format</h2>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-no">01</div>
+          <div>
+            <h3>Disponibilité immédiate</h3>
+            <p>Opérationnel dès la première semaine, sans préavis ni période d'intégration.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-no">02</div>
+          <div>
+            <h3>Coût maîtrisé</h3>
+            <p>Une alternative quand le budget ne permet pas encore un profil senior à temps plein.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-no">03</div>
+          <div>
+            <h3>Flexibilité totale</h3>
+            <p>Vous choisissez le scope, la durée, l'intensité. Adaptable ou arrêtable à tout moment, sans contrainte.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-no">04</div>
+          <div>
+            <h3>Multi-compétences</h3>
+            <p>Finance, RH, sales, ops — un seul interlocuteur capable de couvrir plusieurs fronts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="closing">
+<section class="cta-strip">
+  <div class="cta-inner">
+    <h2>Un échange de 30 minutes pour discuter de vos priorités.</h2>
+    <div class="cta-ctas">
+      <a href="https://calendly.com/paulfourcard/30min" class="btn btn--accent">Prendre rendez-vous <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-tag">TOR — The Operation Runner</div>
+    <div class="footer-meta">
+      <span>© 2026 TOR — Renfort opérationnel</span>
+      <a href="https://calendly.com/paulfourcard/30min">Prendre rendez-vous ↗</a>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script>
+  (function(){
+    var cv = document.getElementById('heroCanvas');
+    if(!cv) return;
+    var ctx = cv.getContext('2d');
+    var img = new Image();
+    var BLOCK = 7;
+    function draw(){
+      var host = cv.parentElement;
+      var W = host.clientWidth, H = host.clientHeight;
+      if(!W || !H || !img.width) return;
+      cv.width = W; cv.height = H;
+      var cols = Math.max(60, Math.round(W / BLOCK));
+      var rows = Math.max(40, Math.round(cols * H / W));
+      var off = document.createElement('canvas');
+      off.width = cols; off.height = rows;
+      var o = off.getContext('2d');
+      var ir = img.width / img.height, cr = cols / rows, sw, sh, sx, sy;
+      if(ir > cr){ sh = img.height; sw = sh * cr; sx = (img.width - sw) / 2; sy = 0; }
+      else { sw = img.width; sh = sw / cr; sx = 0; sy = (img.height - sh) / 2; }
+      o.drawImage(img, sx, sy, sw, sh, 0, 0, cols, rows);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(off, 0, 0, cols, rows, 0, 0, W, H);
+    }
+    img.onload = draw;
+    img.src = "";
+    window.addEventListener('resize', draw, { passive: true });
+    if(img.complete && img.width) draw();
+    window.addEventListener('load', draw);
+    if(window.ResizeObserver){ new ResizeObserver(draw).observe(cv.parentElement); }
+    setTimeout(draw, 120); setTimeout(draw, 450); setTimeout(draw, 1200);
+  })();
+
+  var header = document.getElementById('siteHeader');
+  var onScroll = function(){ header.classList.toggle('is-solid', window.scrollY > 40); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){ entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('section:not(.hero)').forEach(function(el){
+    el.classList.add('fade-section');
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
